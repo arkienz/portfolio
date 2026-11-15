@@ -7,9 +7,9 @@ import Receipt from '../components/papers/Receipt.astro';
 import Ledger from '../components/papers/Ledger.astro';
 import Notebook from '../components/papers/Notebook.astro';
 import ContactWallet from '../components/ContactWallet.astro';
-import { site, intro, showcases, store, tool, about, principles, walkthroughMail } from '../data/site';
+import { site, intro, showcases, store, more, tool, about, principles, walkthroughMail } from '../data/site';
 
-const nav = [['Easy Payroll', '#payroll'], ['DevPOS', '#pos'], ['Kaha', '#store'], ['DevPAUTANG', '#store'], ['Job Hunter', '#jobhunter']];
+const nav = [['Easy Payroll', '#payroll'], ['ArkBrew', '#pos'], ['Kaha', '#store'], ['DevPAUTANG', '#store'], ['Newer apps', '#more'], ['Job Hunter', '#jobhunter']];
 // Each chapter is printed on the paper its app replaces. Tailwind only sees literal class names,
 // so each chapter's ink and paper are mapped here.
 const chapter = {
@@ -69,13 +69,13 @@ const [payTile, posTile] = await Promise.all(showcases.map((s) => tileImg(s.bann
       <h2 class="sr-only">The apps</h2>
       <p class="max-w-4xl text-2xl font-semibold leading-snug tracking-tight sm:text-[2rem]">
         <a href="#payroll" class:list={[link, 'decoration-accent']}>Easy Payroll</a> for companies,
-        <a href="#pos" class:list={[link, 'decoration-pos']}>DevPOS</a> for cafes,
+        <a href="#pos" class:list={[link, 'decoration-pos']}>ArkBrew</a> for cafes,
         <a href="#store" class:list={[link, 'decoration-kaha']}>Kaha</a> for sari-sari stores and
         <a href="#store" class:list={[link, 'decoration-utang']}>DevPAUTANG</a> for neighborhood lenders. Each one replaces a piece of paper.
       </p>
     </section>
 
-    <!-- Chapters: Easy Payroll on a payslip, DevPOS on a receipt, each with its screens -->
+    <!-- Chapters: Easy Payroll on a payslip, ArkBrew on a receipt, each with its screens -->
     {showcases.map((s) => {
       const c = chapter[s.id as keyof typeof chapter];
       return (
@@ -113,6 +113,22 @@ const [payTile, posTile] = await Promise.all(showcases.map((s) => tileImg(s.bann
             </div>
           );
         })}
+      </div>
+    </section>
+
+    <!-- Newer apps: short cards in the store section's type, no paper -->
+    <section id="more" class="border-t border-line py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 class="text-4xl font-extrabold tracking-tight sm:text-5xl">Newer apps</h2>
+        <div class="mt-10 grid gap-12 sm:grid-cols-2">
+          {more.map((a) => (
+            <div>
+              <h3 class="text-2xl font-extrabold tracking-tight sm:text-3xl">{a.name}</h3>
+              <p class="mt-3 text-muted">{a.text}</p>
+              <p class="mt-4 text-sm text-muted">{a.status}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 
@@ -161,7 +177,7 @@ const [payTile, posTile] = await Promise.all(showcases.map((s) => tileImg(s.bann
   </main>
 
   <footer class="border-t border-line py-8 text-center text-xs text-muted">
-    <p>&copy; {new Date().getFullYear()} {site.name}. Easy Payroll, DevPOS, Kaha, DevPAUTANG and Job Hunter are my own products, not affiliated with or endorsed by GCash, G-Xchange, Inc., QR Ph, the Bangko Sentral ng Pilipinas, SSS, PhilHealth, Pag-IBIG, BIR, DOLE, onlinejobs.ph, Telegram or Anthropic. Their names are used only to describe what the apps work with.</p>
+    <p>&copy; {new Date().getFullYear()} {site.name}. Easy Payroll, ArkBrew (formerly DevPOS), Kaha, DevPAUTANG, ArkTap, TapSwiftServe, Tapirma, DevCLIENT and Job Hunter are my own products, not affiliated with or endorsed by GCash, G-Xchange, Inc., QR Ph, the Bangko Sentral ng Pilipinas, SSS, PhilHealth, Pag-IBIG, BIR, DOLE, onlinejobs.ph, Telegram, Google or Anthropic. Their names are used only to describe what the apps work with.</p>
     <p class="mt-2">
       <a href="/privacy/" class="underline-offset-4 hover:text-ink hover:underline">Privacy notice</a>.
       <a href="/licenses.txt" class="underline-offset-4 hover:text-ink hover:underline">Open-source licenses</a>.

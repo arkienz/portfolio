@@ -1,18 +1,129 @@
-# Pre-deploy checklist
-
-## 2026-10-20, licenses and disclaimers check
-
-| Check | Result | Evidence |
-|---|---|---|
-| Code shipped to visitors | fixed | Three.js 0.170.0, Tailwind 4.3.3, Vite 8.3.4 preload helper, all MIT. The build stripped Three.js's notice from the script, so `scripts/licenses.mjs` now writes `/licenses.txt` from each package's own LICENSE on every build; linked in the footer |
-| Build-only tools | pass | astro, @astrojs/*, typescript (Apache-2.0), wrangler run at build/deploy time and never reach visitors |
-| Font | pass | Plus Jakarta Sans, SIL OFL 1.1; `/fonts/OFL.txt` copyright line matches the official repo exactly; no Reserved Font Name |
-| Images | pass | Owner's own marketing posts (DevPAYROLL, DevPOS) with sample data; no third-party logos; payroll posts carry their own not-affiliated line |
-| Third-party names | fixed | GCash, G-Xchange, QR Ph, BSP, SSS, PhilHealth, Pag-IBIG, BIR, DOLE named only descriptively; footer now says not affiliated with or endorsed by each, QR Ph and BSP added |
-| Receipts and payslips | pass | Receipt paper says 'Not an official receipt'; payslip says sample data, not affiliated |
-| Runtime third parties | pass | No CDN, analytics, embeds or cookies on the live site (dist has no external script URLs) |
-
-Open: owner to run an IPOPHL trademark search on the app names before paid promotion.
+# Pre-deploy checklist
+
+## 2026-11-15, job-portfolio content update (not yet deployed)
+
+Copy only in `job-portfolio/public/index.html`; no new library, font, image or name (Cloudflare was already in the footer).
+
+| Claim | Evidence | Result |
+|---|---|---|
+| Easy Payroll 0.37.1, Nov 15, 2026: new dashboard with a numbered to-do list, Ctrl+K quick open, paid dates locked, pay group moves never double pay | `DevPayroll.Maui.csproj` ApplicationDisplayVersion 0.37.1; release commits 0.37.0 (2026-11-14) and 0.37.1 (2026-11-15) in DevPAYROLL | pass |
+| 9 apps designed and built alone (Tapirma added) | `D:\Repos\DevSIGN\README.md` (Tapirma, in development) | pass |
+| Kaha 1.1 in testing | `D:\Repos\DevGCASH\README.md` "Project status" | pass |
+| Web apps in TypeScript and JavaScript on Cloudflare Workers and D1 | Tapirma: TypeScript, Hono + Preact (README stack table); TapSwiftServe: `src/index.js`, D1 in `wrangler.toml` | pass |
+| 2,029 automated tests on Easy Payroll (unchanged) | DevPAYROLL README line 354; not recounted for 0.37.x | pass, may be low |
+
+## 2026-11-15, portfolio content update: ArkBrew rename and newer apps (not yet deployed)
+
+ArkBrew replaces the DevPOS name in the text (the POS screens still show DevPOS, so the note says "called DevPOS until November 2026"); Kaha status updated; a "Newer apps" section adds ArkTap, TapSwiftServe, Tapirma and DevCLIENT as text cards. No new library, font, image or icon.
+
+| Claim | Evidence | Result |
+|---|---|---|
+| ArkBrew, formerly DevPOS, renamed 2026-11 | `D:\Repos\DevPOS\README.md` lines 1-4 (renamed 2026-11-03) | pass |
+| Kaha: free, 30-day Pro trial, version 1.1 in testing, installed directly, not on Google Play | `D:\Repos\DevGCASH\README.md` intro and "Project status" | pass |
+| ArkTap: NFC cards, published profile pages, no account, encrypted on the phone; Android and Windows, cards on Android only; in testing with first partners | `D:\Repos\DevNFC\README.md` intro and "Status" (partner phones on signed Release 15) | pass |
+| TapSwiftServe: tap a card, browser menu, no app or sign-in, staff tablet; preparing first venue pilot | `D:\Repos\devORDERING\README.md` intro, "Status" (Next/Before release) | pass |
+| Tapirma: own PDF forms, tablet or phone signing, audit page and fingerprint; monthly subscription; in development, first client being set up | `D:\Repos\DevSIGN\README.md` intro and "Project status" (staging only) | pass |
+| DevCLIENT: Windows CRM, Claude checklist, bills and payments, offline, one encrypted file; in development | `D:\Repos\DevCLIENT\README.md` intro and "Status" (not yet walked through by hand) | pass |
+| Offline first: ArkBrew, Kaha, DevPAUTANG, ArkTap, DevCLIENT need no internet | each README's design constraint (ArkTap: offline first, publishing optional) | pass |
+| About: C# and .NET for Android and Windows apps, JavaScript and TypeScript for the web ones | ArkTap and DevCLIENT: .NET 10 MAUI (READMEs); Tapirma: Hono + Preact (README stack table); TapSwiftServe: `src/index.js`, `package.json` | pass |
+| Names | Footer lists the new products and adds Google (Google Play in Kaha status); Claude is covered by Anthropic. Cloudflare, OpenAI and chip makers are not named in the copy | pass |
+
+Open for the owner: Tapirma's IPOPHL trademark search is not done yet (its README), so showing the name publicly is the owner's call.
+
+## 2026-10-23, job-portfolio update: DevPOS walkthrough video (version 978c5cd5)
+
+Video tab now plays the public cut of the DevPOS walkthrough (`public/vid/devpos-walkthrough.mp4`, 720p, 4.3 MB, no audio; poster `img/devpos-walkthrough.webp`). Built in `D:\Repos\Video Edits\DevPOS Walkthrough Public` from the client version.
+
+| # | Item | Result | Evidence |
+|---|------|--------|----------|
+| 6 | Licensed assets and claims | pass | Fonts in the video: Plus Jakarta Sans and JetBrains Mono, SIL OFL 1.1 (license files in the video project's `fonts/`). No audio track (`ffprobe`: 0 audio streams), so no edge-tts voice. No client name: `build.py` asserts no caption or chapter names the client; title and end cards reworded. Footage is the Demo Mode build with sample data (Demo Cafe); the demo banner's PIN 0000 is the demo build's sample PIN |
+| 7-8 | Worker code (new) | pass | `job-portfolio/worker.js` runs only for `/vid/*` (`run_worker_first`). Its only input is the Range header, parsed by a strict `bytes=a-b` regex; multi-range or malformed falls back to the whole file, out of range returns 416. `node job-portfolio/worker.test.mjs`: 11 cases pass |
+| 9 | Headers | pass (live) | `media-src 'self'` added to the CSP. Live: `Range: bytes=0-1` gives 206 with `Content-Range: bytes 0-1/4318710`; `bytes=-10` gives 206; video responses keep CSP, HSTS and nosniff; page 200, `/nope` 404 |
+| 4 | Spend / limits | open (small) | Requests to `/vid/*` now count as Worker invocations. Confirm the Workers Free plan (hard daily cap, no bill); no other metered service |
+
+Checked in the browser: the video plays live through the worker (duration 344.1 s, 1280x720); muted auto-play when in view and pause when scrolled away verified on the local copy. Not checked on a real iPhone/Safari.
+
+## 2026-10-23, job-portfolio update: Job Hunter showcase (version e0eaee56)
+
+Added the Job Hunter banner (owner's own image, sample data, carries its own not-affiliated line) and links to https://github.com/arkienz/DevJOBHUNTER-Showcase (public, 200). Footer not-affiliated line now also names Anthropic and onlinejobs.ph.
+
+| Claim | Evidence | Result |
+|---|---|---|
+| 5 apps designed and built alone, Job Hunter showcase live | `DevJOBHUNTER-Showcase/README.md` ("designed and built end to end"), repo public | pass |
+| Job Hunter: 48 automated tests (Job Hunter profile line) | 24 `[Fact]` + 24 `[InlineData]` rows over 4 `[Theory]` in `DevJOBHUNTER/tests` | pass |
+
+## 2026-10-22, job-portfolio deployed (https://hire-mark.arkienzkun.workers.dev, version 67cddf20)
+
+| # | Item | Result | Evidence |
+|---|------|--------|----------|
+| 9 | Browser/transport hardening | pass (live) | `curl -I` on the live URL: HSTS, CSP (`default-src 'none'`, self-only script/style/img/font/connect), X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, COOP, CORP; no Set-Cookie. `connect-src 'self'` added so Lighthouse can read robots.txt. Plain http answers 200 without a redirect, but `.dev` is HSTS-preloaded in every browser |
+| 10 | Exposure | pass (live) | `/.git/config`, `/.env`, `/wrangler.jsonc`, `/_headers` return 404 on the live URL |
+| 11 | Public site basics | pass (live) | Lighthouse 13.5.0 on the live URL. Mobile: Performance 87, Accessibility 100, Best Practices 100, SEO 100 (LCP 2.5 s, CLS 0.001, TBT 270 ms). Desktop: 99/100/100/100 (LCP 0.7 s). First run was mobile 56; fixed by never hiding the h1 and starting the light threads after load (50 threads on phones). Tab panels changed from `article` to `div` for a valid ARIA role. `/nope` returns the 404 page |
+
+Still open: confirm Workers Free plan (4); showcase README test count (other repo); commit `job-portfolio` (owner).
+
+## 2026-10-22, job-portfolio (hire page), first deploy, not yet live (worker `hire-mark`, untracked folder)
+
+App shape: static one-page site in `job-portfolio/public` on Cloudflare Workers static assets (`job-portfolio/wrangler.jsonc`: no `main`, assets only, 404 page). No server code, accounts, forms, cookies, storage, analytics, paid API or AI model. Self-hosted Motion 14.6.0 and two OFL fonts. Reviewed by the security-auditor and ui-designer agents first; their fixes are in.
+
+| # | Item | Result | Evidence |
+|---|------|--------|----------|
+| 1 | Access rules per row | pass | No data store or API; assets only (`wrangler.jsonc`) |
+| 2 | No secrets shipped | pass | grep for `sk_live_`, `sk_test_`, `ghp_`, `AKIA`, `AIza`, `sk-ant-`, private keys, password, secret, account_id over `job-portfolio` (excluding `.wrangler`): only page copy hits; `wrangler.jsonc` has no account id; `.wrangler/` now git-ignored (`.gitignore:8`) |
+| 3 | Storage locked down | pass | No buckets or uploads |
+| 4 | Spend cap / rate limit | open (small) | Nothing metered. Same as the main site: confirm the Cloudflare account is on the Workers Free plan (hard daily cap, no overage); if Paid, set a billing alert |
+| 5 | AI input/output | N/A | No AI model on the page (the pipeline run is a scripted illustration) |
+| 6 | Legal | fixed (page); showcase count open | No cookies or storage (`curl -I` has no Set-Cookie; app.js has no localStorage/cookie), so no consent banner needed. Fonts OFL 1.1 and Motion MIT shipped in `/licenses.txt`. Not-affiliated line covers every third-party name (index.html footer). Fixed: footer privacy line says no cookies, no trackers, nothing collected, and that Cloudflare keeps standard visit logs (index.html footer); pipeline caption reworded (below) |
+| 7 | Sign-in, sessions, routes | N/A | No server, no accounts |
+| 8 | Untrusted input/output | pass | Only input is `location.hash`, checked against a whitelist (app.js `fromHash`); the one `innerHTML` is a static template, data goes in via `textContent` |
+| 9 | Browser/transport hardening | pass (local), re-check after deploy | `wrangler dev` + `curl -I`: HSTS, CSP `default-src 'none'` with self-only script/style/img/font, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, COOP, CORP same-origin; page works under it (Motion, fonts, canvas). Run `curl -I` on the live URL after deploy |
+| 10 | Production config, exposure, deps | pass, one small open | `/.git/config`, `/.env`, `/wrangler.jsonc`, `/README.md`, `/_headers`, `/app.js.map` all 404; no source maps; Motion byte-identical to npm `motion@14.6.0` (SHA-256 5cd165ac...8db2bf); `npm audit` on motion@14.6.0: 0 vulnerabilities. Open (small): `job-portfolio/` is untracked, so git is not yet its backup; rollback after deploy is `wrangler rollback` |
+| 11 | Public site basics | pass; Lighthouse not run | Title, description, canonical, og:url, absolute og:image 1200x630 (`img/og.jpg`), twitter card, favicon, `sitemap.xml`, `robots.txt` with sitemap, custom `404.html` (local `/nope` returns 404 with it), 2/2 images have alt, external links 200 (GitHub profile, both showcases, product portfolio), images 52-88 KB |
+| 12 | Accessibility and look | fixed | ui-designer review: `--dim` raised to #7f8a7a (AA on page, raised and glass), dark focus ring on the lime card, hero copy no longer hidden when Motion fails, light pinch moved below the pitch on phones, phone diagram text 11.5px, 44px tap targets, Home/End on tabs, reduced motion draws one still frame and a still pipeline run, Copy address button. Dark only by design (`color-scheme: dark`). Not checked: screen reader, Safari/iOS |
+
+Claims on the page and their evidence:
+
+| Claim | Evidence | Result |
+|---|---|---|
+| 1,400 automated tests (320 Domain, 4 Infrastructure, 1,076 API) | `DevPAYROLL/README.md:265` | pass, but the linked showcase README still says 1,100+ (`DevPAYROLL-Showcase/README.md:116`): open (small), update the showcase |
+| Easy Payroll 0.28.3, out Oct 22, 2026: door time clock, licence codes, one-click updates | `DevPAYROLL` git log 2026-10-22, README:253 | pass |
+| Four apps built alone; DevPAUTANG pre-release 0.8.0; Kaha in development | `DevPAUTANG/README.md:137`; `DevGCASH/README.md:135` (1.0 in testing) | pass |
+| Job pipeline: n8n every hour, Claude scores and drafts, Telegram | `DevJOBHUNTER/README.md:3-5` | pass |
+| "it never applies for a job on its own" (pipeline caption, reworded from "never sends anything") | `DevJOBHUNTER/README.md:6`: it never applies to jobs by itself | fixed |
+| Publish skill: scan secrets, check licenses, build, deploy, verify and push | `publish-site` skill description | pass |
+| Videos built in code with Python and ffmpeg | `Video Edits/Sample Video/payroll-teaser/README.md` tech stack | pass |
+| 10+ years, C#/VB.NET/SAP Business One, US hours, full-time or part-time, Everygen | Owner's own statements (Job Hunter profile) | pass (owner-stated) |
+
+Open items: confirm Workers Free plan (4); update the showcase README test count (6, other repo); commit `job-portfolio` (10, owner); after deploy, `curl -I` the live URL (9) and run Lighthouse (11).
+
+
+
+## 2026-10-20, licenses and disclaimers check
+
+
+
+| Check | Result | Evidence |
+
+|---|---|---|
+
+| Code shipped to visitors | fixed | Three.js 0.170.0, Tailwind 4.3.3, Vite 8.3.4 preload helper, all MIT. The build stripped Three.js's notice from the script, so `scripts/licenses.mjs` now writes `/licenses.txt` from each package's own LICENSE on every build; linked in the footer |
+
+| Build-only tools | pass | astro, @astrojs/*, typescript (Apache-2.0), wrangler run at build/deploy time and never reach visitors |
+
+| Font | pass | Plus Jakarta Sans, SIL OFL 1.1; `/fonts/OFL.txt` copyright line matches the official repo exactly; no Reserved Font Name |
+
+| Images | pass | Owner's own marketing posts (DevPAYROLL, DevPOS) with sample data; no third-party logos; payroll posts carry their own not-affiliated line |
+
+| Third-party names | fixed | GCash, G-Xchange, QR Ph, BSP, SSS, PhilHealth, Pag-IBIG, BIR, DOLE named only descriptively; footer now says not affiliated with or endorsed by each, QR Ph and BSP added |
+
+| Receipts and payslips | pass | Receipt paper says 'Not an official receipt'; payslip says sample data, not affiliated |
+
+| Runtime third parties | pass | No CDN, analytics, embeds or cookies on the live site (dist has no external script URLs) |
+
+
+
+Open: owner to run an IPOPHL trademark search on the app names before paid promotion.
+
 
 ## 2026-10-19, v0.1.0 (commit 78092c9 + uncommitted privacy/headers changes, live version 283ccf0e)
 

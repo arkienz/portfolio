@@ -12,6 +12,36 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8090", "--bind", "127.0.0.1", "-d", "D:\Portfolio"],
       "port": 8090
+    },
+    {
+      "name": "job-portfolio",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8091", "--bind", "127.0.0.1", "-d", "D:\\Portfolio\\job-portfolio\\public"],
+      "port": 8091
+    },
+    {
+      "name": "job-portfolio-mockup",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8092", "--bind", "127.0.0.1", "-d", "D:\\Portfolio\\mockup\\job-portfolio-video"],
+      "port": 8092
+    },
+    {
+      "name": "job-portfolio-v3",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8093", "--bind", "127.0.0.1", "-d", "D:\\Portfolio\\mockup\\job-portfolio-v3"],
+      "port": 8093
+    },
+    {
+      "name": "job-portfolio-wrangler",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["wrangler", "dev", "-c", "job-portfolio/wrangler.jsonc", "--port", "8788", "--ip", "localhost"],
+      "port": 8788
+    },
+    {
+      "name": "hire-adrian-wrangler",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["wrangler", "dev", "-c", "hire-adrian/wrangler.jsonc", "--port", "8789", "--ip", "localhost"],
+      "port": 8789
     }
   ]
 }

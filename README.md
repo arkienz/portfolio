@@ -1,8 +1,9 @@
 # Portfolio
 
 The personal portfolio and marketing site of Mark Angelo Pasion, a software developer in the
-Philippines. It presents four apps: Easy Payroll (DevPAYROLL) and DevPOS as featured work with
-screen galleries, plus Kaha (DevGCASH) and DevPAUTANG, and asks visitors to request a free demo.
+Philippines. It presents four apps: Easy Payroll (DevPAYROLL) and ArkBrew (formerly DevPOS) as featured work
+with screen galleries, plus Kaha (DevGCASH) and DevPAUTANG, then short cards for the newer apps
+(ArkTap, TapSwiftServe, Tapirma, DevCLIENT), and asks visitors to request a free demo.
 It's for small-business owners, HR and payroll staff, and anyone reviewing the work.
 
 **Main design constraint: static and private by default.** The site is plain HTML built at deploy
@@ -19,11 +20,13 @@ Live: https://portfolio.arkienzkun.workers.dev
     collection route and others) tilts back into a floor and breaks into lifted tiles as you scroll,
     with four headlines fading in step. Scrolling back reverses it.
   - A one-sentence contents line, then a chapter per app, each printed on the paper it replaces:
-    Easy Payroll on a payslip, DevPOS on a cafe receipt, Kaha on a GCash ledger page and
+    Easy Payroll on a payslip, ArkBrew on a cafe receipt, Kaha on a GCash ledger page and
     DevPAUTANG on a lined notebook page. The papers show sample data, and their totals are
     computed from their lines (`src/components/papers/money.ts`).
-  - Easy Payroll and DevPOS chapters end in an expanding panel gallery of six screens each
-    (hover, focus or tap a panel to open it).
+  - Easy Payroll and ArkBrew chapters end in an expanding panel gallery of six screens each
+    (hover, focus or tap a panel to open it). The ArkBrew screens still show the DevPOS name.
+  - "Newer apps": text cards for ArkTap, TapSwiftServe, Tapirma and DevCLIENT (`more` in
+    `src/data/site.ts`), each with what it does and where it stands.
   - A short "who's behind it" line, and a contact card whose email button follows the app you pick.
 - Privacy notice (`/privacy/`) under the Data Privacy Act (RA 10173).
 - A custom 404 page served with a real 404 status.

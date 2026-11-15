@@ -25,7 +25,7 @@ export const site = {
   name: 'Mark Angelo Pasion',
   title: 'Mark Angelo Pasion | Builds software for Philippine small businesses',
   description:
-    'Portfolio of Mark Angelo Pasion: Easy Payroll, the DevPOS cafe point of sale, the Kaha GCash ledger and the DevPAUTANG loan book, built in C# and .NET for Philippine businesses.',
+    'Mark Angelo Pasion builds apps for Philippine businesses: Easy Payroll, the ArkBrew cafe POS, the Kaha GCash ledger, the DevPAUTANG loan book and more.',
   email: 'markangelopasion@ymail.com',
   phone: '0956 592 9546',
   github: 'https://github.com/arkienz',
@@ -67,7 +67,7 @@ export const showcases = [
   },
   {
     id: 'pos',
-    name: 'DevPOS',
+    name: 'ArkBrew',
     blurb:
       'The cafe point of sale that knows the real profit on every cup. Sell, track ingredients, run kitchen screens and close the day on an Android tablet or a Windows PC.',
     points: [
@@ -86,7 +86,7 @@ export const showcases = [
       { src: posRules, title: 'Senior, PWD and Z-Reading', sub: 'Philippine discount and closing rules built in.', alt: 'Senior, PWD discounts and Z-Reading' },
       { src: posDash, title: 'Today at a glance', sub: 'Sales, profit, orders and low stock on one screen.', alt: 'Sales dashboard with profit, orders and low stock' },
     ],
-    note: 'Screens show sample data (Demo Cafe).',
+    note: 'ArkBrew was called DevPOS until November 2026, the name on these screens. Screens show sample data (Demo Cafe).',
   },
 ];
 
@@ -95,13 +95,41 @@ export const store = [
     id: 'kaha',
     name: 'Kaha',
     text: "A ledger for sari-sari stores that do GCash cash-in and cash-out. Each transaction goes in with the customer's number and the fee, and the day's fees, GCash balance and cash on hand add up by themselves. No internet, encrypted on the phone or PC.",
-    status: 'Free with a 30-day Pro trial. In development.',
+    status: 'Free with a 30-day Pro trial. Version 1.1 in testing, installed directly; not yet on Google Play.',
   },
   {
     id: 'utang',
     name: 'DevPAUTANG',
     text: "The listahan, without the lost notebook. For anyone who lends (5-6, hulugan, flat interest): who owes what and when, late penalties added for you, and the day's collection route with reminders. Works offline on Android and Windows.",
     status: 'Pre-release 0.8.0. Screenshots coming soon.',
+  },
+];
+
+// Newer apps, shown as short cards: what each does and where it stands today (from each app's README).
+export const more = [
+  {
+    id: 'arktap',
+    name: 'ArkTap',
+    text: 'Write and protect NFC cards that open something when a phone taps them: business cards, review stands, Wi-Fi cards and table tags. Profile pages are published from the app. No account; data stays encrypted on the phone.',
+    status: 'Android and Windows; cards are read and written on Android for now. In testing with the first sales partners.',
+  },
+  {
+    id: 'tapswiftserve',
+    name: 'TapSwiftServe',
+    text: 'Phone ordering for places where people stay put: courts, restaurant tables, resort rooms. A guest taps the card at their spot, the menu opens in the browser with no app or sign-in, and the order goes to a staff tablet at the counter.',
+    status: 'Online, phone-first. Getting ready for its first venue pilot.',
+  },
+  {
+    id: 'tapirma',
+    name: 'Tapirma',
+    text: 'Tap. Pirma. Done. A business uploads its own consent, waiver or agreement PDF and places the fields; customers sign on a counter tablet or their own phone. Each signed PDF gets an audit page and a fingerprint.',
+    status: 'Hosted, by monthly subscription. In development, with the first client being set up.',
+  },
+  {
+    id: 'devclient',
+    name: 'DevCLIENT',
+    text: "A Windows CRM for freelancers: paste a client's message and screenshots, Claude turns them into a fix checklist, then log the work, bill it and record payments. Offline, in one encrypted file.",
+    status: 'Windows. In development.',
   },
 ];
 
@@ -130,10 +158,10 @@ export const tool = {
 };
 
 export const about =
-  "I'm Mark Angelo Pasion, a software developer in the Philippines. I build each app end to end in C# and .NET, from the database to Android and Windows, and I test the money math on its edges.";
+  "I'm Mark Angelo Pasion, a software developer in the Philippines. I build each app end to end: C# and .NET for the apps on Android and Windows, JavaScript and TypeScript for the web ones, and I test the money math on its edges.";
 
 export const principles = [
-  { t: 'Offline first', d: 'Three of the four apps need no internet, so the shop keeps working when the connection drops.' },
+  { t: 'Offline first', d: 'ArkBrew, Kaha, DevPAUTANG, ArkTap and DevCLIENT need no internet, so work goes on when the connection drops.' },
   { t: 'Money is exact', d: 'Premiums, rounding and compounding are tested on the boundaries.' },
   { t: 'Private by design', d: 'Company data is kept apart on the server; device data is encrypted.' },
 ];
@@ -141,7 +169,7 @@ export const principles = [
 // The contact wallet: one walkthrough pass per app, each an email with the subject filled in.
 export const passes = [
   { name: 'Easy Payroll', for: 'For companies', bring: 'Bring one real cutoff.', mark: '₱' },
-  { name: 'DevPOS', for: 'For cafes', bring: 'Bring your menu.', mark: 'P' },
+  { name: 'ArkBrew', for: 'For cafes', bring: 'Bring your menu.', mark: 'B' },
   { name: 'Kaha', for: 'For sari-sari stores', bring: 'Bring a day of GCash entries.', mark: 'K' },
   { name: 'DevPAUTANG', for: 'For lenders', bring: 'Bring your listahan.', mark: 'U' },
 ];

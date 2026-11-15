@@ -47,15 +47,14 @@ const { label, shots } = Astro.props;
   }
   .panel[aria-expanded='true'] { flex-grow: 5; }
 
-  /* Fixed image size (4:5 posts at the container height), centered: widening reveals it, never rescales it. */
+  /* Fixed image size (its own shape at the container height), centered: widening reveals it, never rescales it. */
   .panel :global(img) {
     position: absolute;
     top: 0;
     left: 50%;
     height: 100%;
-    width: calc(var(--h) * 0.8);
+    width: auto;
     max-width: none;
-    object-fit: cover;
     transform: translateX(-50%);
   }
 
@@ -104,7 +103,7 @@ const { label, shots } = Astro.props;
   @media (max-width: 639px) {
     /* Tall enough that the open panel (5 of 10 shares) fits a full-width 4:5 picture. */
     .panels { flex-direction: column; height: 56rem; }
-    .panel :global(img) { top: 50%; left: 0; width: 100%; height: auto; aspect-ratio: 4 / 5; transform: translateY(-50%); }
+    .panel :global(img) { top: 50%; left: 0; width: 100%; height: auto; transform: translateY(-50%); }
     .num { left: auto; right: 0.75rem; bottom: 50%; transform: translateY(50%); }
   }
 

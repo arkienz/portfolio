@@ -1,12 +1,12 @@
 // Single place to edit all copy, links and contact details.
 // Contact details come from the owner's published Easy Payroll marketing card.
 import payBanner from '../assets/payroll/00-banner-1600x900.png';
-import payHook from '../assets/payroll/00-hook.png';
-import payPremiums from '../assets/payroll/01-premiums.png';
-import payNoNeg from '../assets/payroll/02-no-negative-pay.png';
-import payRates from '../assets/payroll/05-rate-packs.png';
-import payShifts from '../assets/payroll/06-shifts.png';
-import paySelf from '../assets/payroll/07-self-service.png';
+import payPremiums from '../assets/payroll/sq-03-premiums.png';
+import payPayslip from '../assets/payroll/sq-04-payslip.png';
+import payNoNeg from '../assets/payroll/sq-05-no-negative-pay.png';
+import payShifts from '../assets/payroll/sq-02-shifts.png';
+import payDash from '../assets/payroll/sq-07-dashboard-reports.png';
+import payWays from '../assets/payroll/sq-08-runs-your-way.png';
 import posBanner from '../assets/pos/00-banner-1600x900.png';
 import posOffline from '../assets/pos/02-works-offline.png';
 import posProfit from '../assets/pos/03-real-profit.png';
@@ -56,14 +56,14 @@ export const showcases = [
     cta: 'Ask for a payroll walkthrough',
     banner: payBanner,
     shots: [
-      { src: payHook, title: 'Premiums multiply', sub: 'Night overtime at 150 an hour is 206.25, not 202.50.', alt: 'Night overtime math: multiplied premiums give 206.25, added gives 202.50' },
-      { src: payPremiums, title: 'Paid as the law says', sub: 'Every premium on the payslip: hours, rate and amount.', alt: 'Payslip premiums with hours, rate and amount' },
-      { src: payNoNeg, title: 'Net pay never below zero', sub: 'Loans are cut to what fits and flagged for HR.', alt: 'A short cutoff with a loan due keeps net pay above zero' },
-      { src: payShifts, title: 'Day, mid, night, rotating', sub: 'A 9 PM to 6 AM shift belongs to the day it started.', alt: 'Day, mid, night and rotating shift roster' },
-      { src: payRates, title: 'Signed rate packs', sub: 'Review each government rate table before applying it.', alt: 'Versioned rate packs reviewed before applying' },
-      { src: paySelf, title: 'Staff help themselves', sub: 'Server-stamped clock in, schedule, leave and payslips.', alt: 'Employee self-service sign-in, clock in and payslips' },
+      { src: payPremiums, title: 'Premiums multiply', sub: 'Night overtime at 150 an hour is 206.25, not 202.50.', alt: 'Night overtime math: 150 times 1.25 times 1.10 is 206.25; adding would give 202.50' },
+      { src: payPayslip, title: 'Time logs to payslip', sub: 'SSS, PhilHealth, Pag-IBIG and tax from versioned rate tables.', alt: 'Sample payslip from basic pay to net pay, with contributions and tax' },
+      { src: payShifts, title: 'Shifts past midnight', sub: 'A night shift belongs to the day it started.', alt: 'Weekly roster with day, mid, night and rest days on a two-week rotation' },
+      { src: payNoNeg, title: 'Net pay never below zero', sub: 'Contributions first, then loans cut to what fits.', alt: 'Short cutoff where a cash advance is cut so net pay stays at zero' },
+      { src: payDash, title: 'What needs you', sub: "Today's figures and a numbered list before payday.", alt: 'Dashboard with employee counts, attendance chart and a numbered Needs you list' },
+      { src: payWays, title: 'Runs your way', sub: 'One PC, an office server or online; the door clock works offline.', alt: 'Stand-alone, office server and online setups, and a door time clock that keeps taking taps offline' },
     ],
-    note: 'Screens show sample data (Acme Foods Inc.).',
+    note: 'Screens show sample data; figures are examples, not official rates.',
   },
   {
     id: 'pos',

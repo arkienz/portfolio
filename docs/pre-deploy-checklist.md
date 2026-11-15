@@ -1,5 +1,18 @@
 # Pre-deploy checklist
 
+## 2026-11-15, Easy Payroll gallery: 0.37.1 showcase slides (not yet deployed)
+
+Six gallery images replaced with the owner's own 0.37.1 showcase slides (`D:\Repos\DevPAYROLL\docs\marketing\showcase`, sample data, rendered from the owner's `slides.html` with Plus Jakarta Sans, OFL). The 3D-intro banner is unchanged: the new banner names Easy Aiccounting, which the site does not present. Gallery images now keep their own shape instead of a 4:5 crop.
+
+| Claim on the slides | Evidence | Result |
+|---|---|---|
+| Night overtime 150 x 1.25 x 1.10 = 206.25, not 202.50 | Arithmetic; same claim as the earlier set | pass |
+| SSS, PhilHealth, Pag-IBIG, tax from versioned, signed rate tables; PDF payslip; 13th month and year-end tax | DevPAYROLL README "Works" (Statutory rates, signed rate-pack updates, year-end tax, payslip batch); slide carries the not-affiliated and "not official tables" line | pass |
+| Night shift belongs to the day it started; rotating schedules; breaks inside the shift | README intro (shifts crossing midnight) and Milestones; release 0.34.0 short-break warning | pass |
+| Net pay never below zero, statutory first then loans | README "loans with the no-negative-pay rule" | pass |
+| Dashboard with a numbered Needs you list | Release 0.37.0 commit (standard dashboard) | pass |
+| One PC, office server or online; door clock keeps taking taps offline | README (three ways to run, offline door taps, online plans host from 0.31.0) | pass |
+
 ## 2026-11-15, job-portfolio content update (not yet deployed)
 
 Copy only in `job-portfolio/public/index.html`; no new library, font, image or name (Cloudflare was already in the footer).

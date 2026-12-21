@@ -1,5 +1,50 @@
 # Pre-deploy checklist
 
+## 2026-12-22, job-portfolio pre-deploy check and deploy (hire.arkbytech.com + workers.dev, version 4b50d983)
+
+App shape: static one-page site on Cloudflare Workers static assets; `worker.js` only answers `/vid/*` byte ranges.
+No server data, accounts, forms, cookies, AI model or paid API. Tests: `node job-portfolio/worker.test.mjs`, all
+parseRange cases pass (the project's whole suite).
+
+| # | Item | Result | Evidence |
+|---|------|--------|----------|
+| 1 | Access rules | N/A in effect | No data store and no client-reachable records; only static files |
+| 2 | No secrets shipped | pass | Grep of `public/` for key patterns, passwords and the phone number: none; 20 shipped files listed, none are config |
+| 3 | Storage | pass | No uploads; source files outside `public/` return 404 live (`worker.js`, `wrangler.jsonc`, `resume/...cv.html`) |
+| 4 | Spend cap / rate limit | pass | No metered service; static assets only |
+| 5 | AI model | N/A | No AI model on the site |
+| 6 | Legal, claims, names | pass | No cookies or trackers (CSP `default-src 'none'`, scripts self only); privacy line in footer; claims table below; not-affiliated line updated; fonts OFL and Motion MIT in `/licenses.txt` |
+| 7 | Sign-in and sessions | N/A | No accounts or server routes |
+| 8 | Untrusted input | pass | No input; `form-action 'none'`; worker range parser tested |
+| 9 | Transport and headers | pass | `curl -I https://hire.arkbytech.com/`: HSTS, CSP, nosniff, X-Frame-Options DENY; `http://` 301 to `https://` |
+| 10 | Exposure and dependencies | pass | `/.git/config`, `/.env`, `/nope` 404 live; no npm deps in this folder; Motion vendored at a pinned version |
+| 11 | Public site basics | open (owner) | Title, description, og image, canonical, sitemap, robots, 404, alt on all 3 images: pass. Lighthouse not re-run on the new address (last run mobile 87, the light-threads canvas); real-phone pass is the owner's |
+| 12 | Accessibility and look | open (owner) | Filter is buttons with `aria-pressed` and a polite count, 44px targets, status is a word not only a color, reduced motion turns off transitions; the hand-test list from 2026-12-22 is still to be walked |
+
+Open items: owner's hand-test pass and a Lighthouse run on https://hire.arkbytech.com.
+
+## 2026-12-22, job-portfolio: all-projects grid, review crew, resume, hire.arkbytech.com (deployed, see above)
+
+Reviewed by `claims-reviewer` and `ui-designer` (2026-12-18). No new library or font; the resume PDF embeds only Plus
+Jakarta Sans (OFL, already shipped). Grid links go only to the three public showcase repos (checked with
+`gh repo view --json visibility`); every other repo is private and gets no link.
+
+| Claim or change | Evidence | Result |
+|---|---|---|
+| "QR Ph payments through PayMongo" reworded to "a QR Ph payment flow for PayMongo (tested against a simulated gateway)" | DevPOS README: QR Ph untested against a real PayMongo account | fixed |
+| Easy Payroll 0.39, Nov 27, 2026: reference files, automatic numbers, one employee form with ID checks, pay stops on separation | DevPAYROLL README Status (0.39.0 published 2026-11-27) | pass |
+| ArkTap "Partner pilot", over 1,100 tests | DevNFC README (partner phones on signed Release v15; "over 1,100 tests") | pass |
+| TapSwiftServe "Demo, sample data" | devORDERING README (1.8.0 deployed 2026-12-08, demo level); owner confirmed no live-use claim (2026-12-19) | pass |
+| Tapirma "On staging", 261 tests | DevSIGN README (staging deployed 2026-11-15; full suite 261 passed) | pass |
+| Loan book 173, Client tracker 216, License issuer 218, App icon generator 76 tests | Each README's own stated count | pass |
+| License issuer "In use, internal" | DevLICENSE README (installed and in use by the owner) | pass |
+| Client tracker Claude API chip and AI tag | DevCLIENT README (Claude API key mode, Anthropic C# SDK) | pass |
+| Easy Payroll office server | DevPAYROLL README Works (office server on a local network, load-tested) | pass |
+| 15 apps: 3 open now / 6 testing or in use / 5 in development / 1 skeleton | Grid pills, each from its README Status | pass |
+| UK client work (Oct 2026), "built alone", 19 Claude Code agents written by the owner, 10+ years / VB.NET / SAP B1 | Owner-stated, confirmed in chat 2026-12-19; agents in `~/.claude/agents` (19 files) | pass (owner-stated) |
+| Footer not-affiliated line: added Google, Android, Meta, Facebook, Reels, OpenAI, Whisper, NXP, NTAG, Vercel, Next.js, React, Preact, Hono, QuestPDF, Python, FFmpeg | Names used on the page and in the grid | fixed |
+| Resume PDF: no phone number, URL hire.arkbytech.com, no author metadata | `job-portfolio/resume/mark-angelo-pasion-cv.html`; owner chose no phone (2026-12-19) | pass |
+
 ## 2026-11-15, Easy Payroll gallery: 0.37.1 showcase slides (not yet deployed)
 
 Six gallery images replaced with the owner's own 0.37.1 showcase slides (`D:\Repos\DevPAYROLL\docs\marketing\showcase`, sample data, rendered from the owner's `slides.html` with Plus Jakarta Sans, OFL). The 3D-intro banner is unchanged: the new banner names Easy Aiccounting, which the site does not present. Gallery images now keep their own shape instead of a 4:5 crop.

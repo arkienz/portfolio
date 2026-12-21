@@ -1,0 +1,16 @@
+{
+  "name": "hire-mark",
+  "compatibility_date": "2026-10-19",
+  // worker.js only runs for /vid/* to answer byte-range requests (Safari needs them for video);
+  // everything else is served straight from ./public, with the 404 page for unknown paths.
+  "main": "worker.js",
+  // hire.arkbytech.com is the address to share; the workers.dev link stays on because applications already sent use it.
+  "routes": [{ "pattern": "hire.arkbytech.com", "custom_domain": true }],
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/vid/*"]
+  }
+}

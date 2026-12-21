@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mark Angelo Pasion - CV</title>
+<style>
+  @font-face { font-family: "Plus Jakarta Sans"; src: url("../public/fonts/PlusJakartaSans-Variable.woff2") format("woff2"); font-weight: 200 800; }
+ @page { size: A4; margin: 8mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; font-size: 8.4pt; line-height: 1.27; color: #1b1f24; }
+  h1 { font-size: 21pt; margin: 0; font-weight: 700; letter-spacing: .2px; }
+  .title { font-size: 11pt; font-weight: 600; color: #1d5f8a; margin: 2px 0 5px; }
+  .contact { color: #3d444d; font-size: 9.2pt; }
+  .contact a { color: inherit; text-decoration: none; }
+  h2 { font-size: 10.2pt; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: #1d5f8a;
+       border-bottom: 1px solid #c9d3dc; padding-bottom: 2px; margin: 7px 0 4px; }
+  p { margin: 0 0 4px; }
+  ul { margin: 2px 0 6px; padding-left: 15px; }
+  li { margin: 0 0 2px; }
+  .job { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; }
+  .job b { font-weight: 600; }
+  .when { color: #3d444d; white-space: nowrap; }
+  dl { display: grid; grid-template-columns: 150px 1fr; gap: 2px 10px; margin: 0; }
+  dt { font-weight: 600; }
+  dd { margin: 0; }
+  .proj b { font-weight: 600; }
+  .muted { color: #3d444d; }
+</style>
+</head>
+<body>
+
+<h1>Mark Angelo Pasion</h1>
+<div class="title">Senior .NET Developer | Financial Systems, Backend APIs &amp; AI-Assisted Development</div>
+<div class="contact">
+  Malolos, Bulacan, Philippines (PHT, UTC+8) | markangelopasion@ymail.com<br>
+  Portfolio: <a href="https://hire.arkbytech.com">hire.arkbytech.com</a> |
+  GitHub: <a href="https://github.com/arkienz">github.com/arkienz</a> |
+  Available immediately | Open to hybrid in Metro Manila or remote, including US-hours shifts
+</div>
+
+<h2>Summary</h2>
+<p>Senior developer with 10+ years building and maintaining financial and manufacturing systems in C#, VB.NET, .NET and SQL.
+Strong in data-heavy workflows, fund and wire transaction systems, approval flows, file-transfer integrations and report
+automation. Uses Claude Code daily, from ClickUp ticket to reviewed pull request, and builds complete products with it on my
+own: multi-tenant payroll and accounting systems, offline-first apps, an offline license-key issuer and n8n automations,
+each with automated tests and reviewed by my own team of Claude Code agents for security, money and data integrity.</p>
+
+<h2>Core Skills</h2>
+<dl>
+  <dt>Languages &amp; frameworks</dt><dd>C#, VB.NET, .NET 10, ASP.NET Core, .NET MAUI Blazor Hybrid, SQL, JavaScript, HTML/CSS, basic Python</dd>
+  <dt>Data &amp; reporting</dt><dd>SQL Server, SQLite, EF Core migrations, Crystal Reports</dd>
+  <dt>Integrations &amp; APIs</dt><dd>REST APIs, JSON, SAP Business One, ShareFile, PayMongo QR Ph payments, JWT auth, email automation</dd>
+  <dt>AI &amp; automation</dt><dd>Claude Code (daily since 2025) with my own 18 review subagents and 26 skills, MCP servers, n8n workflows, GitHub Copilot</dd>
+  <dt>Cloud &amp; delivery</dt><dd>Azure App Service and Azure SQL, Cloudflare Workers and D1, Windows services, Git/GitHub (branches, PRs, reviews), ClickUp, Agile</dd>
+  <dt>Quality &amp; security</dt><dd>xUnit automated testing, multi-tenant data isolation, signed releases and license codes, pre-deploy security checklists</dd>
+</dl>
+
+<h2>Professional Experience</h2>
+<div class="job"><span><b>Senior Programmer</b> | Opus Fund Services</span><span class="when">Mar 2019 - Oct 2026 (remote)</span></div>
+<ul>
+  <li>Developed and maintained business-critical C# / VB.NET applications for fund administration and financial data processing.</li>
+  <li>Maintained record-management systems holding large volumes of client and account data, and the approval workflows built around them.</li>
+  <li>Supported payment and wire transaction processing, including staging-to-final record handling and data validation.</li>
+  <li>Converted legacy VB.NET code to C# as the platform modernized.</li>
+  <li>Built ShareFile integrations for secure file upload and transfer, and automated email notifications and reporting.</li>
+  <li>Adopted AI-assisted development early (GitHub Copilot, then Claude Code with the team's SDK and MCP servers), delivering
+      through ClickUp ticket, feature branch, pull request, review and approval on GitHub.</li>
+</ul>
+
+<div class="job"><span><b>Programmer</b> | Master Corrugated Boardmakers</span><span class="when">May 2013 - Jun 2019</span></div>
+<ul>
+  <li>Built and maintained internal applications supporting manufacturing and reporting operations.</li>
+  <li>Designed and optimized Crystal Reports for production and business analysis.</li>
+  <li>Programmed machine-count and paper-size tracking systems for the production floor.</li>
+  <li>Integrated SAP Business One with third-party applications, removing manual steps and improving data accuracy.</li>
+</ul>
+
+<h2>Selected Projects <span class="muted" style="text-transform:none;letter-spacing:0;font-weight:400">(personal, designed and built end to end with Claude Code)</span></h2>
+<ul class="proj">
+  <li><b>Easy Payroll (DevPAYROLL 0.39.0)</b>: multi-tenant payroll system for Philippine companies of 800 to 1,000 employees:
+      night differential and midnight-crossing shifts, overtime, holiday premiums, SSS/PhilHealth/Pag-IBIG and BIR tax,
+      self-service and door time clocks. Runs stand-alone, as an office server (Windows service on
+      SQL Server Express) or hosted on Azure. ASP.NET Core, EF Core; 2,444 tests. github.com/arkienz/DevPAYROLL-Showcase</li>
+  <li><b>Easy Aiccounting</b>: double-entry books for Easy Payroll clients (journal, general ledger, trial balance, payables). Every finalized payroll run arrives as draft journal entries; amounts are exact
+      to the ten-thousandth of a peso and posted entries can never change. ASP.NET Core API plus a Windows desktop app.</li>
+  <li><b>DevLICENSE</b>: offline issuer of signed license and activation codes for all my apps; each app verifies codes with
+      a built-in public key, the private key stays in an encrypted vault, and a Cloudflare Worker relays requests (157 tests).</li>
+  <li><b>ArkBrew, Kaha and ArkTap</b>: offline-first .NET MAUI Blazor Hybrid apps for Android and Windows: a cafe point of sale
+      (stock, recipe costing, QR Ph payments), an encrypted GCash cash-in/cash-out ledger, and an NFC card
+      writer with a partner relay on Cloudflare (1,100+ tests). github.com/arkienz/DevPOS-Showcase</li>
+  <li><b>DevJOBHUNTER</b>: Windows app plus a local n8n workflow that searches job boards hourly, has Claude score each post
+      and draft a cover letter, and sends the best matches to Telegram, with every application tracked.</li>
+  <li><b>Claude Code agent team</b>: 18 reviewer subagents (security, code audit, money integrity, migrations, time math,
+      PH compliance) and 26 skills (pre-deploy security check, targeted tests, restore drills), used on every project above.</li>
+</ul>
+
+<h2>Education &amp; Languages</h2>
+<p>Bachelor of Information Technology, Bulacan State University (2011) | English (professional working proficiency), Filipino (native)</p>
+
+</body>
+</html>

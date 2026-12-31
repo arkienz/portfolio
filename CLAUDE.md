@@ -44,3 +44,19 @@ Record a check that changed something in `docs/pre-deploy-checklist.md`.
 - Money on the sample papers is computed from line items in centavos
   (`src/components/papers/money.ts`), never typed in as totals.
 - `mockup/` is git-ignored; approved designs get built into `src/`, then the mockup stays as reference.
+
+## Load check before launch (apps with a server or shared database)
+
+Before the first public launch, and before any launch or promotion expected to bring a crowd, check these and
+record pass / fixed / N/A with evidence in `docs/pre-deploy-checklist.md`:
+
+1. **Indexes:** every query on a table that grows has an index for its WHERE / JOIN / ORDER BY, proven with the query plan.
+2. **Load test:** run the expected peak against staging with sample data; record the number where it slows or fails.
+3. **Background jobs:** email, AI calls, PDFs and other slow work don't hold up the user's request; jobs are safe to retry.
+4. **Caching:** data many users read and few change is cached, with a stated expiry. Never share-cache private data.
+5. **Scaling:** no sessions, files or counters kept only in one server's memory or disk, so a second copy can be added.
+
+- Offline, single-device apps: only item 1. Static sites with no server or database: N/A.
+- Fix what the load test shows. Don't add Redis, a queue, Kubernetes or a load balancer without a measured need; a
+  decision already written down in this project (e.g. "no queue yet") stands until a measurement says otherwise.
+- Never load test production, or a third party's service, without the owner's go-ahead.
